@@ -2,8 +2,21 @@
   <div>
     <h1 class="h3 mb-4">Cardápio</h1>
     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
-      <div v-for="car in listaCars" :key="car.id" class="col">
-        <div class="card h-100">
+      <div
+        v-for="car in listaCars"
+        :key="(car.limitado ? 'lim-' : 'car-') + car.id"
+        class="col"
+      >
+        <div
+          class="card h-100"
+          :class="{ 'border-warning border-3 shadow-lg': car.limitado }"
+        >
+          <span
+            v-if="car.limitado"
+            class="badge bg-warning text-dark position-absolute m-2"
+          >
+            Edição Limitada
+          </span>
           <img
             :src="car.foto"
             class="card-img-top"
@@ -42,7 +55,10 @@ export default {
     async consultarMenu() {
       const response = await fetch("http://localhost:3000/menu");
       const jsonObj = await response.json();
-      this.listaCars = jsonObj.cars;
+      this.listaCars = [
+        ...jsonObj.limitado.map((car) => ({ ...car, limitado: true })),
+        ...jsonObj.cars.map((car) => ({ ...car, limitado: false })),
+      ];
     },
     selecionar(carSelecionado) {
       this.$router.push({

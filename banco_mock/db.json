@@ -202,13 +202,13 @@
   "menu": {
     "limitado": [
       {
-        "id": 1,
-        "nome": "Arretado",
-        "foto": "https://instadelivery-public.nyc3.cdn.digitaloceanspaces.com/itens/1698926982654391866e311_75_75.jpeg",
-        "descricao": "Delicioso pão de brioche selado na brasa com manteiga de leite, maionese especial de alho e ervas, suculento blend de 160 gramas flambado na manteiga de garrafa, coberto de queijo coalho e finalizado com geléia de pimenta Queensberry",
-        "valor": 38,
-        "eh_novidade": true
-      }
+      "id": 1,
+      "nome": "Skyline GT-R",
+      "foto": "/img/carros/skyline.jpg",
+      "descricao": "Nissan Skyline GT-R R34 com motor RB26DETT, tração integral ATTESA, turbo twin e escape esportivo titanium.",
+      "valor": 42,
+      "eh_novidade": false
+    }
     ],
     "cars": [
     {
@@ -221,14 +221,6 @@
     },
     {
       "id": 2,
-      "nome": "Skyline GT-R",
-      "foto": "/img/carros/skyline.jpg",
-      "descricao": "Nissan Skyline GT-R R34 com motor RB26DETT, tração integral ATTESA, turbo twin e escape esportivo titanium.",
-      "valor": 42,
-      "eh_novidade": false
-    },
-    {
-      "id": 3,
       "nome": "RX-7 FD",
       "foto": "/img/carros/rx7.jpg",
       "descricao": "Mazda RX-7 FD3S com motor rotativo 13B-REW bi-turbo, câmbio manual, suspensão rebaixada e kit aerodinâmico RE-Amemiya.",
@@ -236,7 +228,7 @@
       "eh_novidade": true
     },
     {
-      "id": 4,
+      "id": 3,
       "nome": "Civic Type R",
       "foto": "/img/carros/civic.jpg",
       "descricao": "Honda Civic Type R EK9 com motor B16B VTEC, câmbio manual curto, rodas esportivas leves e intercooler frontal.",
@@ -244,7 +236,7 @@
       "eh_novidade": false
     },
     {
-      "id": 5,
+      "id": 4,
       "nome": "Silvia S15",
       "foto": "/img/carros/silvia.jpg",
       "descricao": "Nissan Silvia S15 com motor SR20DET turbo, câmbio manual, suspensão a ar e preparo para drift completo.",
@@ -252,7 +244,7 @@
       "eh_novidade": false
     },
     {
-      "id": 6,
+      "id": 5,
       "nome": "Lancer Evolution",
       "foto": "/img/carros/evo.jpg",
       "descricao": "Mitsubishi Lancer Evolution IX com motor 4G63T, tração integral AWC, turbo híbrido e escape esportivo de alta performance.",
@@ -260,7 +252,7 @@
       "eh_novidade": true
     },
     {
-      "id": 7,
+      "id": 6,
       "nome": "Impreza WRX STI",
       "foto": "/img/carros/impreza.jpg",
       "descricao": "Subaru Impreza WRX STI com motor boxer EJ207, turbo twin-scroll, câmbio manual de 6 marchas e suspensão rally-tuned.",
@@ -268,7 +260,7 @@
       "eh_novidade": false
     },
     {
-      "id": 8,
+      "id": 7,
       "nome": "NSX Type R",
       "foto": "/img/carros/nsx.jpg",
       "descricao": "Honda NSX Type R com motor V6 VTEC naturalmente aspirado, chassi em alumínio, câmbio manual e aerodinâmica de pista.",
@@ -276,7 +268,7 @@
       "eh_novidade": true
     },
     {
-      "id": 9,
+      "id": 8,
       "nome": "S2000",
       "foto": "/img/carros/s2000.jpg",
       "descricao": "Honda S2000 com motor F20C naturalmente aspirado de alta rotação, câmbio manual curto e suspensão esportiva de pista.",
@@ -284,7 +276,7 @@
       "eh_novidade": false
     },
     {
-      "id": 10,
+      "id": 9,
       "nome": "MX-5 Miata",
       "foto": "/img/carros/miata.jpg",
       "descricao": "Mazda MX-5 Miata NA com motor naturalmente aspirado leve, câmbio manual preciso e setup de suspensão esportiva balanceada.",
