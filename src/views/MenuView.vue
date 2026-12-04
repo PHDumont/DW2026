@@ -1,6 +1,6 @@
 <template>
-  <div>
-    <h1 class="h3 mb-4">Cardápio</h1>
+  <div class="container py-4">
+    <h1 class="h3 mb-4">Nossos Carros</h1>
     <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
       <div
         v-for="car in listaCars"
@@ -53,7 +53,7 @@ export default {
   },
   methods: {
     async consultarMenu() {
-      const response = await fetch("http://localhost:3000/menu");
+      const response = await fetch("http://localhost:3000/carros");
       const jsonObj = await response.json();
       this.listaCars = [
         ...jsonObj.limitado.map((car) => ({ ...car, limitado: true })),

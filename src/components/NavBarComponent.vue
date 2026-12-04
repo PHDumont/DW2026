@@ -5,8 +5,13 @@
         T-Car
       </router-link>
       <div class="navbar-nav flex-row gap-3">
-        <router-link class="nav-link text-warning" to="/carros">Carros</router-link>
-        <router-link class="nav-link text-warning" to="/pedidos"
+        <router-link class="nav-link text-warning" exact-active-class="active-link" to="/"
+          >Carros</router-link
+        >
+        <router-link
+          class="nav-link text-warning"
+          exact-active-class="active-link"
+          to="/pedidos"
           >Pedidos</router-link
         >
       </div>
@@ -19,3 +24,11 @@ export default {
   name: "NavBarComponent",
 };
 </script>
+
+<style scoped>
+.active-link {
+  font-weight: bold;
+  color: #fff !important;
+  border-bottom: 2px solid #fff;
+}
+</style>
