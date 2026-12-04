@@ -112,7 +112,18 @@ export default {
       const response = await fetch("http://localhost:3000/tipos_cambio");
       this.tiposcambio = await response.json();
     },
-    confirmarPedido() {
+    async confirmarPedido() {
+      await fetch("http://localhost:3000/pedidos", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          nome: this.nomeCliente,
+          car: this.car,
+          tipoMotor: this.tipoMotorSelecionado,
+          tipoCambio: this.tipoCambioSelecionado,
+          opcionais: this.opcionais,
+        }),
+      });
       this.mostrarPopup = true;
     },
     fecharPopup() {

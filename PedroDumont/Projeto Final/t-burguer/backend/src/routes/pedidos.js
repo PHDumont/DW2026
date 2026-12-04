@@ -13,4 +13,9 @@ router.post("/", async (req, res) => {
   res.status(201).json(pedido);
 });
 
+router.delete("/:id", async (req, res) => {
+  await Pedido.findByIdAndDelete(req.params.id);
+  res.status(204).send();
+});
+
 module.exports = router;
