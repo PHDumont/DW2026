@@ -1,7 +1,12 @@
 <template>
   <div class="container py-4">
     <h1 class="h3 mb-4">Nossos Carros</h1>
-    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+    <div v-if="carregando" class="text-center py-5">
+      <div class="spinner-border text-warning" role="status">
+        <span class="visually-hidden">Carregando...</span>
+      </div>
+    </div>
+    <div v-else class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
       <div
         v-for="car in listaCars"
         :key="(car.limitado ? 'lim-' : 'car-') + car.id"
@@ -49,16 +54,22 @@ export default {
   data() {
     return {
       listaCars: [],
+      carregando: false,
     };
   },
   methods: {
     async consultarMenu() {
-      const response = await fetch("http://localhost:3000/carros");
-      const jsonObj = await response.json();
-      this.listaCars = [
-        ...jsonObj.limitado.map((car) => ({ ...car, limitado: true })),
-        ...jsonObj.cars.map((car) => ({ ...car, limitado: false })),
-      ];
+      this.carregando = true;
+      try {
+        const response = await fetch("http://localhost:3000/carros");
+        const jsonObj = await response.json();
+        this.listaCars = [
+          ...jsonObj.limitado.map((car) => ({ ...car, limitado: true })),
+          ...jsonObj.cars.map((car) => ({ ...car, limitado: false })),
+        ];
+      } finally {
+        this.carregando = false;
+      }
     },
     selecionar(carSelecionado) {
       this.$router.push({

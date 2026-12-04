@@ -1,7 +1,11 @@
 <template>
-  <div>
+  <div class="container py-4">
     <div class="d-flex justify-content-between align-items-center mb-4">
-      <h1 class="h3 mb-0">Personalize seu pedido</h1>
+      <h1 class="h3 mb-0">Personalize seu carro</h1>
+      <router-link to="/" class="btn btn-outline-warning btn-sm">
+        <i class="bi bi-arrow-left"></i>
+        Voltar ao catálogo
+      </router-link>
     </div>
     <pedido-component :car="carSelecionado" />
   </div>
