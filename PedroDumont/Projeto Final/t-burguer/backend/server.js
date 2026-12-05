@@ -8,6 +8,7 @@ const carrosRouter = require("./src/routes/carros");
 const tiposMotorRouter = require("./src/routes/tiposMotor");
 const tiposCambioRouter = require("./src/routes/tiposCambio");
 const pedidosRouter = require("./src/routes/pedidos");
+const seedRouter = require("./src/routes/seed");
 
 const app = express();
 app.use(cors());
@@ -17,6 +18,7 @@ app.use("/carros", carrosRouter);
 app.use("/tipos_motor", tiposMotorRouter);
 app.use("/tipos_cambio", tiposCambioRouter);
 app.use("/pedidos", pedidosRouter);
+app.use("/admin/seed", seedRouter);
 
 const PORT = process.env.PORT || 3000;
 
