@@ -76,6 +76,8 @@
 </template>
 
 <script>
+import { API_URL } from "@/config/api";
+
 export default {
   name: "PedidosView",
   data() {
@@ -89,14 +91,14 @@ export default {
     async consultarPedidos() {
       this.carregando = true;
       try {
-        const response = await fetch("http://localhost:3000/pedidos");
+        const response = await fetch(`${API_URL}/pedidos`);
         this.pedidos = await response.json();
       } finally {
         this.carregando = false;
       }
     },
     async excluirPedido(id) {
-      await fetch(`http://localhost:3000/pedidos/${id}`, {
+      await fetch(`${API_URL}/pedidos/${id}`, {
         method: "DELETE",
       });
       this.pedidos = this.pedidos.filter((pedido) => pedido._id !== id);

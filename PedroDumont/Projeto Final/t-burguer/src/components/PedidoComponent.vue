@@ -86,6 +86,8 @@
 </template>
 
 <script>
+import { API_URL } from "@/config/api";
+
 export default {
   name: "PedidoComponent",
   props: {
@@ -105,15 +107,15 @@ export default {
   },
   methods: {
     async getTiposMotor() {
-      const response = await fetch("http://localhost:3000/tipos_motor");
+      const response = await fetch(`${API_URL}/tipos_motor`);
       this.tiposmotor = await response.json();
     },
     async getTiposCambio() {
-      const response = await fetch("http://localhost:3000/tipos_cambio");
+      const response = await fetch(`${API_URL}/tipos_cambio`);
       this.tiposcambio = await response.json();
     },
     async confirmarPedido() {
-      await fetch("http://localhost:3000/pedidos", {
+      await fetch(`${API_URL}/pedidos`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

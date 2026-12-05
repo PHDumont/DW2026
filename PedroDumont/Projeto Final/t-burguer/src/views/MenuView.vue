@@ -49,6 +49,8 @@
 </template>
 
 <script>
+import { API_URL } from "@/config/api";
+
 export default {
   name: "MenuView",
   data() {
@@ -61,7 +63,7 @@ export default {
     async consultarMenu() {
       this.carregando = true;
       try {
-        const response = await fetch("http://localhost:3000/carros");
+        const response = await fetch(`${API_URL}/carros`);
         const jsonObj = await response.json();
         this.listaCars = [
           ...jsonObj.limitado.map((car) => ({ ...car, limitado: true })),
